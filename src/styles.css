@@ -1,0 +1,85 @@
+/*
+ * Tailwind entry. Compiled to site/assets/css/style.css by `npm run build`.
+ * The brand palette and type live in @theme below. Change a colour here and
+ * every utility that uses it (bg-pipe-700, text-brass-700 …) follows.
+ */
+@import "tailwindcss";
+
+/* Where Tailwind looks for class names */
+@source "../build";
+@source "../assets/js";
+
+@theme {
+  /* deep pipe-green */
+  --color-pipe-950: #10291f;
+  --color-pipe-900: #143326;
+  --color-pipe-800: #1a4232;
+  --color-pipe-700: #1f4d3a;
+  --color-pipe-600: #2b6650;
+  --color-pipe-200: #cdd8cf;
+  --color-pipe-100: #e4ebe4;
+  --color-pipe-50: #eef2ec;
+
+  /* paper off-whites */
+  --color-paper: #f6f3ec;
+  --color-paper-2: #efeadf;
+  --color-card: #fffdf8;
+  --color-rule: #d6cfbf;
+
+  /* ink */
+  --color-ink: #1c211e;
+  --color-muted: #4b5550;
+
+  /* brass: 500 decorative only, 700 passes AA as text on paper */
+  --color-brass-100: #fbf3e2;
+  --color-brass-200: #e3cfa6;
+  --color-brass-300: #e2c48e;
+  --color-brass-500: #b07a24;
+  --color-brass-700: #85571a;
+
+  --color-alert: #a3271b;
+  --color-alert-50: #fbecea;
+  --color-whatsapp: #1c7a4a;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --animate-spin-slow: spin 0.7s linear infinite;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-serif font-bold text-pipe-900 leading-tight tracking-[-0.005em]; }
+  a { @apply text-pipe-700 underline decoration-1 underline-offset-[0.18em] hover:text-pipe-900 hover:decoration-2; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-brass-500; }
+  main:focus { outline: none; }
+  summary::-webkit-details-marker { display: none; }
+  input, select, textarea { @apply text-base; }
+}
+
+@layer components {
+  /* prose inside content paragraphs (links in copy) */
+  .copy p { @apply mb-4 max-w-[36em]; }
+  .copy p:last-child { @apply mb-0; }
+
+  /* price tables share one look */
+  .price-table { @apply w-full border-collapse text-[0.98rem]; }
+  .price-table th { @apply border-b-2 border-pipe-900 py-1.5 text-left text-xs font-semibold uppercase tracking-wider text-muted; }
+  .price-table td { @apply border-b border-rule py-2.5 align-top; }
+  .price-table :is(td, th):last-child { @apply pl-4 text-right font-semibold whitespace-nowrap max-sm:whitespace-normal; }
+
+  /* hatched placeholder for a photo that hasn't been supplied */
+  .ph-hatch {
+    background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(31 77 58 / 0.06) 14px 15px), var(--color-pipe-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

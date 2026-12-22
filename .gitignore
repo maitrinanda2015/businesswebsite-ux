@@ -1,0 +1,4 @@
+node_modules/
+site/
+assets/photos/
+.DS_Store

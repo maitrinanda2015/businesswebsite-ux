@@ -1,0 +1,23 @@
+{
+  "name": "hallam-and-sons-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website for Hallam & Sons Plumbing, Leeds. Static site, Tailwind CSS.",
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "build": "node build.js && tailwindcss -i src/styles.css -o site/assets/css/style.css --minify",
+    "draw": "node tools/draw-illustrations.js",
+    "images": "node tools/optimise-images.js",
+    "preview": "node tools/dev.js --no-watch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.5"
+  }
+}
